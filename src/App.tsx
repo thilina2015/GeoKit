@@ -710,4 +710,75 @@ export function App() {
                     formula={activeAreaFormula}
                     alternatives={shape.areaFormulas}
                     onSelectFormula={handleSelectAreaFormula}
-                    accent
+                    accent="area"
+                    highlighted={formulaHighlighted}
+                  />
+                )}
+
+                {metricMode === 'perimeter' && (
+                  <FormulaCard
+                    formula={activePerimeterFormula}
+                    alternatives={shape.perimeterFormulas}
+                    onSelectFormula={handleSelectPerimeterFormula}
+                    perimeterLabel={shape.perimeterLabel}
+                    accent="perimeter"
+                    highlighted={formulaHighlighted}
+                  />
+                )}
+
+                {metricMode === 'both' && (
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <FormulaCard
+                      formula={activeAreaFormula}
+                      alternatives={shape.areaFormulas}
+                      onSelectFormula={handleSelectAreaFormula}
+                      accent="area"
+                      highlighted={formulaHighlighted}
+                    />
+                    <FormulaCard
+                      formula={activePerimeterFormula}
+                      alternatives={shape.perimeterFormulas}
+                      onSelectFormula={handleSelectPerimeterFormula}
+                      perimeterLabel={shape.perimeterLabel}
+                      accent="perimeter"
+                      highlighted={formulaHighlighted}
+                    />
+                  </div>
+                )}
+
+                {/* Instant Result & Step-by-Step Breakdown */}
+                <StepByStepResult
+                  shapeName={shape.name}
+                  perimeterLabel={shape.perimeterLabel}
+                  areaResult={areaResult}
+                  perimeterResult={perimeterResult}
+                  hasEmpty={validation.hasEmpty}
+                  hasErrors={validation.errors.length > 0}
+                  onSaveToHistory={handleSaveToHistory}
+                  justSaved={justSaved}
+                />
+              </>
+            )}
+          </section>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="mt-8 border-t border-[var(--gk-border)] py-6 text-center text-xs text-slate-400 dark:text-slate-500">
+        GeoKit · Pure client-side geometry calculator · Instant formulas, diagrams &amp; step-by-step math
+      </footer>
+
+      {/* History Drawer */}
+      <HistoryDrawer
+        isOpen={isHistoryOpen}
+        entries={history}
+        onClose={() => setIsHistoryOpen(false)}
+        onRestore={handleRestoreHistory}
+        onDelete={handleDeleteHistory}
+        onClearAll={handleClearHistory}
+      />
+    </div>
+  );
+}
+
+export default App;
