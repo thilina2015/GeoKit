@@ -30,7 +30,6 @@ import { HistoryDrawer } from './components/HistoryDrawer';
 import { ImageShapeInput } from './components/ImageShapeInput';
 import { MetricToggle } from './components/MetricToggle';
 import { ShapeDiagram } from './components/ShapeDiagram';
-import { GeoKitLogo } from './components/ShapeIcons';
 import { ShapeSelector } from './components/ShapeSelector';
 import { StepByStepResult } from './components/StepByStepResult';
 
@@ -113,6 +112,7 @@ function presetToScreenVertices(mathPts: Point2D[]): Point2D[] {
 
 export function App() {
   const [isDark, setIsDark] = useState<boolean>(getInitialDark);
+  const [logoMissing, setLogoMissing] = useState(false);
   const [shapeId, setShapeId] = useState<ShapeId>('triangle');
   const [metricMode, setMetricMode] = useState<MetricMode>('area');
   const [unit, setUnit] = useState<Unit>('cm');
@@ -151,13 +151,17 @@ export function App() {
 
   const shape = SHAPE_MAP[shapeId];
 
-  // Sync dark mode class and preference
+  // Sync dark mode class, meta theme-color, and preference
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) {
+      meta.setAttribute('content', isDark ? '#0B1021' : '#4B44E0');
     }
     try {
       localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
@@ -502,33 +506,44 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 transition-colors duration-200 dark:bg-[#0B1120] dark:text-slate-100">
+    <div className="min-h-screen bg-[var(--gk-canvas)] text-slate-900 transition-colors duration-200 dark:text-slate-100">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/80">
+      <header className="sticky top-0 z-40 border-b border-[var(--gk-border)] bg-white/85 backdrop-blur-md dark:bg-slate-950/85">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <GeoKitLogo className="h-9 w-9 shrink-0 shadow-sm shadow-indigo-500/20 rounded-[10px]" />
+          <a href="#top" className="flex items-center gap-3">
+            {logoMissing ? (
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#4B44E0] font-display text-sm font-extrabold text-white shadow-sm">
+                G
+              </div>
+            ) : (
+              <img
+                src="/geokit-logo.png"
+                alt="GeoKit caliper-G logo"
+                onError={() => setLogoMissing(true)}
+                className="h-9 w-9 shrink-0 rounded-[10px] object-contain ring-1 ring-[#4B44E0]/20 shadow-sm dark:ring-slate-700"
+              />
+            )}
             <div>
-              <span className="block text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+              <span className="block font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
                 GeoKit
               </span>
               <span className="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:block mt-0.5">
                 Formula Finder &amp; Calculator
               </span>
             </div>
-          </div>
+          </a>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setIsHistoryOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs transition-all hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--gk-border)] bg-[var(--gk-card)] px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs transition-all hover:border-[#4B44E0]/40 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
               aria-label="Open recent calculations history"
             >
-              <History className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+              <History className="h-4 w-4 text-[#119188] dark:text-[#2BB5AA]" />
               <span className="hidden sm:inline">History</span>
               {history.length > 0 && (
-                <span className="rounded-full bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                <span className="gk-num rounded-full bg-[#4B44E0]/12 px-1.5 py-0.5 text-[10px] font-bold text-[#4B44E0] dark:bg-[#6E68F5]/20 dark:text-[#9E99FF]">
                   {history.length}
                 </span>
               )}
@@ -539,7 +554,7 @@ export function App() {
               onClick={() => setIsDark((prev) => !prev)}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-xs transition-all hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--gk-border)] bg-[var(--gk-card)] text-slate-600 shadow-xs transition-all hover:border-[#4B44E0]/40 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white cursor-pointer"
             >
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -548,11 +563,11 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <main id="top" className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Compact Shape Title Bar */}
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#4B44E0] dark:text-[#6E68F5]">
               {isCompositeMode ? 'Composite / Irregular Shape' : 'Selected Shape'}
             </p>
             <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
@@ -570,7 +585,7 @@ export function App() {
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* LEFT COLUMN: Controls & Inputs */}
           <section className="space-y-5 lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="gk-card p-5 shadow-sm">
               <ShapeSelector
                 selectedShapeId={shapeId}
                 onSelectShape={handleSelectShape}
@@ -586,7 +601,7 @@ export function App() {
             </div>
 
             {!isCompositeMode && (
-              <div className="space-y-5 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="gk-card space-y-5 p-5 shadow-sm">
                 <MetricToggle
                   value={metricMode}
                   onChange={(mode) => {
@@ -596,7 +611,7 @@ export function App() {
                   perimeterLabel={shape.perimeterLabel}
                 />
 
-                <div className="border-t border-slate-100 pt-5 dark:border-slate-800">
+                <div className="gk-dashed-divider pt-5">
                   <DynamicInputs
                     fields={activeFields}
                     values={currentInputs}
@@ -615,9 +630,11 @@ export function App() {
             )}
 
             {isCompositeMode && (
-              <div className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-4 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/25 dark:text-amber-200">
-                <p className="font-bold">Composite Mode Active</p>
-                <p className="mt-1 text-amber-800/90 dark:text-amber-200/85">
+              <div className="rounded-2xl border border-[#119188]/30 bg-[#119188]/8 p-4 text-xs leading-relaxed text-slate-800 dark:border-[#2BB5AA]/30 dark:bg-[#2BB5AA]/12 dark:text-slate-100">
+                <p className="font-bold text-[#0D7A72] dark:text-[#3EC9BE]">
+                  Composite Mode Active
+                </p>
+                <p className="mt-1 text-slate-700 dark:text-slate-300">
                   Adjust the traced outer corners on the right panel. GeoKit splits the shape into non-overlapping parts, verifies total Area against the Shoelace formula, and excludes dashed internal cut lines from Perimeter.
                 </p>
               </div>
@@ -693,75 +710,4 @@ export function App() {
                     formula={activeAreaFormula}
                     alternatives={shape.areaFormulas}
                     onSelectFormula={handleSelectAreaFormula}
-                    accent="area"
-                    highlighted={formulaHighlighted}
-                  />
-                )}
-
-                {metricMode === 'perimeter' && (
-                  <FormulaCard
-                    formula={activePerimeterFormula}
-                    alternatives={shape.perimeterFormulas}
-                    onSelectFormula={handleSelectPerimeterFormula}
-                    perimeterLabel={shape.perimeterLabel}
-                    accent="perimeter"
-                    highlighted={formulaHighlighted}
-                  />
-                )}
-
-                {metricMode === 'both' && (
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <FormulaCard
-                      formula={activeAreaFormula}
-                      alternatives={shape.areaFormulas}
-                      onSelectFormula={handleSelectAreaFormula}
-                      accent="area"
-                      highlighted={formulaHighlighted}
-                    />
-                    <FormulaCard
-                      formula={activePerimeterFormula}
-                      alternatives={shape.perimeterFormulas}
-                      onSelectFormula={handleSelectPerimeterFormula}
-                      perimeterLabel={shape.perimeterLabel}
-                      accent="perimeter"
-                      highlighted={formulaHighlighted}
-                    />
-                  </div>
-                )}
-
-                {/* Instant Result & Step-by-Step Breakdown */}
-                <StepByStepResult
-                  shapeName={shape.name}
-                  perimeterLabel={shape.perimeterLabel}
-                  areaResult={areaResult}
-                  perimeterResult={perimeterResult}
-                  hasEmpty={validation.hasEmpty}
-                  hasErrors={validation.errors.length > 0}
-                  onSaveToHistory={handleSaveToHistory}
-                  justSaved={justSaved}
-                />
-              </>
-            )}
-          </section>
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="mt-8 border-t border-slate-200/70 py-6 text-center text-xs text-slate-400 dark:border-slate-800/80 dark:text-slate-500">
-        GeoKit · Pure client-side geometry calculator · Instant formulas, diagrams &amp; step-by-step math
-      </footer>
-
-      {/* History Drawer */}
-      <HistoryDrawer
-        isOpen={isHistoryOpen}
-        entries={history}
-        onClose={() => setIsHistoryOpen(false)}
-        onRestore={handleRestoreHistory}
-        onDelete={handleDeleteHistory}
-        onClearAll={handleClearHistory}
-      />
-    </div>
-  );
-}
-
-export default App;
+                    accent
