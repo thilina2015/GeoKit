@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { History, Moon, RotateCcw, Sun } from 'lucide-react';
+import { History, Moon, Sun } from 'lucide-react';
 import {
   COMPOSITE_PRESETS,
   SHAPE_MAP,
