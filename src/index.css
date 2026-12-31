@@ -73,7 +73,7 @@ html.dark {
   }
 }
 
-/* Signature GeoKit dashed partition divider (inspired by the segmented "G" logo) */
+/* Signature GeoKit dashed partition cues (inspired by the segmented "G" logo) */
 .gk-dashed-divider {
   border-top: 1.5px dashed var(--gk-divider-dash);
 }
@@ -82,7 +82,17 @@ html.dark {
   border: 1.5px dashed var(--gk-divider-dash);
 }
 
-/* Lightweight caliper ruler tick bar along the top edge of viewports */
+.gk-card {
+  background-color: var(--gk-card);
+  border: 1px solid var(--gk-border);
+  border-radius: 1rem;
+}
+
+.gk-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Caliper ruler tick bar along the top edge of viewports */
 .gk-ruler-ticks {
   background-image:
     repeating-linear-gradient(
@@ -101,8 +111,8 @@ html.dark {
     );
   background-size: 100% 5px, 100% 9px;
   background-repeat: no-repeat;
-  background-position: bottom left, bottom left;
-  opacity: 0.72;
+  background-position: top left, top left;
+  opacity: 0.78;
 }
 
 /* Remove default number spinners for cleaner inputs */

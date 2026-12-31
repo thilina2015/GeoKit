@@ -8,9 +8,9 @@
       name="description"
       content="Identify the exact geometry formula, scan shapes from photos or sketches, and calculate Area, Perimeter, or Circumference with live SVG diagrams and step-by-step breakdowns."
     />
-    <meta name="theme-color" content="#4B44E0" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
-    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <meta id="meta-theme-color" name="theme-color" content="#4B44E0" />
+    <link rel="icon" type="image/png" href="/geokit-logo.png" />
+    <link rel="apple-touch-icon" href="/geokit-logo.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,14 +23,19 @@
         try {
           var saved = localStorage.getItem('geokit-theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          var isDark = saved === 'dark' || (!saved && prefersDark);
+          if (isDark) {
             document.documentElement.classList.add('dark');
+          }
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#0B1021' : '#4B44E0');
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="antialiased">
+  <body class="antialiased selection:bg-[#4B44E0]/20 selection:text-[#4B44E0] dark:selection:bg-[#6E68F5]/30 dark:selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
