@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Exact brand palette sampled from the approved GeoKit logo */
+  --color-area: #4b44e0;
+  --color-area-hover: #3e37cc;
+  --color-area-soft: #eef0ff;
+  --color-perimeter: #119188;
+  --color-perimeter-hover: #0d7a72;
+  --color-perimeter-soft: #e8f7f5;
+
+  --color-canvas-light: #f6f8fc;
+  --color-canvas-dark: #0b1021;
+  --color-surface-dark: #111827;
+}
+
+:root {
+  --gk-area: #4b44e0;
+  --gk-area-hover: #3e37cc;
+  --gk-area-ring: rgba(75, 68, 224, 0.22);
+  --gk-perimeter: #119188;
+  --gk-perimeter-hover: #0d7a72;
+  --gk-perimeter-ring: rgba(17, 145, 136, 0.22);
+  --gk-canvas: #f6f8fc;
+  --gk-card: #ffffff;
+  --gk-border: #e2e8f0;
+  --gk-divider-dash: rgba(75, 68, 224, 0.26);
+  --gk-ruler-tick: rgba(17, 145, 136, 0.38);
+}
+
+html.dark {
+  --gk-area: #6e68f5;
+  --gk-area-hover: #817cf8;
+  --gk-area-ring: rgba(110, 104, 245, 0.28);
+  --gk-perimeter: #2bb5aa;
+  --gk-perimeter-hover: #3ec9be;
+  --gk-perimeter-ring: rgba(43, 181, 170, 0.26);
+  --gk-canvas: #0b1021;
+  --gk-card: #111827;
+  --gk-border: #1f2937;
+  --gk-divider-dash: rgba(110, 104, 245, 0.32);
+  --gk-ruler-tick: rgba(43, 181, 170, 0.42);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--gk-canvas);
+    color: #0f172a;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark body {
+    background-color: var(--gk-canvas);
+    color: #f1f5f9;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Signature GeoKit dashed partition divider (inspired by the segmented "G" logo) */
+.gk-dashed-divider {
+  border-top: 1.5px dashed var(--gk-divider-dash);
+}
+
+.gk-dashed-frame {
+  border: 1.5px dashed var(--gk-divider-dash);
+}
+
+/* Lightweight caliper ruler tick bar along the top edge of viewports */
+.gk-ruler-ticks {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--gk-ruler-tick) 0,
+      var(--gk-ruler-tick) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--gk-perimeter) 0,
+      var(--gk-perimeter) 1.5px,
+      transparent 1.5px,
+      transparent 50px
+    );
+  background-size: 100% 5px, 100% 9px;
+  background-repeat: no-repeat;
+  background-position: bottom left, bottom left;
+  opacity: 0.72;
+}
+
+/* Remove default number spinners for cleaner inputs */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Smooth subtle animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-area-fill {
+  transition: fill-opacity 280ms ease, fill 280ms ease;
+}
+
+.animate-perimeter-stroke {
+  transition: stroke 280ms ease, stroke-width 280ms ease, filter 280ms ease;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
